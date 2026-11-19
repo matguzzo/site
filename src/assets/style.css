@@ -262,3 +262,19 @@ h1 { line-height: 1.08; }
 @media (min-width: 861px) {
   .is-home .side { position: sticky; top: 0; z-index: 20; background: var(--bg); }
 }
+
+/* Homepage on phones (14 Nov 2026): starts with the slim Menu bar, and everything is
+   tightened so the disco ball shows on the first screen. */
+@media (max-width: 860px) {
+  .is-home.mbar-first .side { display: none; }
+  .is-home.mbar-first .mbar.is-shown, .is-home.mbar-first .mbar.is-shown .mbar-name, .is-home.mbar-first .mbar.is-shown .mbar-toggle { animation: none; }
+  .is-home.mbar-first main { padding-top: 5rem; }
+  .is-home .home-row { margin-top: .9rem; gap: .25rem; }
+  .is-home .home-text .intro { margin-bottom: 0; }
+  .is-home .disco { max-width: 17rem; margin-top: 0; }
+  .is-home .disco canvas, .is-home .disco-fallback { margin-top: 1%; } /* don't let the canvas cover the last text line */
+}
+
+/* Homepage: footer centred like the rest of the page. */
+.is-home footer { text-align: center; }
+.is-home footer ul { justify-content: center; }

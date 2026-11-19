@@ -123,9 +123,12 @@
   const label = (open) => { btn.textContent = open ? btn.dataset.close : btn.dataset.menu; };
   const close = () => { panel.hidden = true; btn.setAttribute('aria-expanded', 'false'); bar.classList.remove('is-open'); label(false); };
   const open = () => { panel.hidden = false; btn.setAttribute('aria-expanded', 'true'); bar.classList.add('is-open'); label(true); };
+  // Homepage on phones: skip the full header and start with the slim bar straight away.
+  const home = document.body.classList.contains('is-home');
   let past = false;
   const sync = () => {
-    const show = mobile.matches && past;
+    document.body.classList.toggle('mbar-first', home && mobile.matches);
+    const show = mobile.matches && (past || home);
     bar.hidden = !show;
     bar.classList.toggle('is-shown', show);
     if (!show) close();
