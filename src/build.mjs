@@ -25,6 +25,8 @@ const relLang = (from, to, slug) => {
   return PREVIEW ? p : p.replace(/(^|\/)index\.html$/, '$1') || './';
 };
 const warnings = new Set();
+// The Impressum is a German legal notice: it exists only on the German site (Guzzo, 19 Nov 2026).
+const langsFor = (slug) => (slug === 'impressum' ? ['de'] : site.langs);
 
 // ---------- writing: Substack feed + saved archive ----------
 // `SAVE_POSTS=1 node src/build.mjs` also writes new posts into the archive —
@@ -204,10 +206,10 @@ function layout({ lang, slug, title, body, desc: pageDesc, isHome = false, absol
   const langsHtml = site.langs
     .map((l) => l === lang
       ? `<span aria-current="true" title="${site.langLong[l]}">${site.langNames[l]}</span>`
-      : `<a href="${absolute ? `/${dirOf(l)}` : relLang(lang, l, slug)}" hreflang="${site.htmlLang[l]}" lang="${site.htmlLang[l]}" title="${site.langLong[l]}">${site.langNames[l]}</a>`)
+      : `<a href="${absolute ? `/${dirOf(l)}` : relLang(lang, l, langsFor(slug).includes(l) ? slug : 'index')}" hreflang="${site.htmlLang[l]}" lang="${site.htmlLang[l]}" title="${site.langLong[l]}">${site.langNames[l]}</a>`)
     .join('');
   const links = [...site.links, ...(writing.substack ? [{ label: writing.substackName, href: writing.substack }] : [])].map((l) => `<li><a href="${l.href}">${esc(l.label)}</a></li>`).join('');
-  const alternates = site.langs.map((l) => `<link rel="alternate" hreflang="${site.htmlLang[l]}" href="${urlOf(l, slug)}">`).join('\n');
+  const alternates = langsFor(slug).map((l) => `<link rel="alternate" hreflang="${site.htmlLang[l]}" href="${urlOf(l, slug)}">`).join('\n');
 
   return `<!doctype html>
 <html lang="${site.htmlLang[lang]}">
@@ -220,7 +222,7 @@ function layout({ lang, slug, title, body, desc: pageDesc, isHome = false, absol
 <meta name="description" content="${esc(desc)}">
 <link rel="canonical" href="${urlOf(lang, slug)}">
 ${alternates}
-<link rel="alternate" hreflang="x-default" href="${urlOf('en', slug)}">
+<link rel="alternate" hreflang="x-default" href="${urlOf(langsFor(slug)[0], slug)}">
 <meta property="og:title" content="${esc(pageTitle)}">
 <meta property="og:description" content="${esc(desc)}">
 <meta property="og:url" content="${urlOf(lang, slug)}">
@@ -257,7 +259,7 @@ ${body}
 <footer>
   <p class="mail"><a href="mailto:${site.email}">${site.email}</a></p>
   <ul>${links}</ul>
-  <p class="small">2005–${YEAR} · ${esc(tr(ui.rights, lang))} · <a href="${href('impressum')}">${esc(tr(legal.footer.impressum, lang))}</a> · <a href="${href('privacy')}">${esc(tr(legal.footer.privacy, lang))}</a></p>
+  <p class="small">2005–${YEAR} · ${esc(tr(ui.rights, lang))} · ${lang === 'de' ? `<a href="${href('impressum')}">${esc(tr(legal.footer.impressum, lang))}</a> · ` : ''}<a href="${href('privacy')}">${esc(tr(legal.footer.privacy, lang))}</a></p>
 </footer>
 </main>
 </div>
@@ -273,7 +275,7 @@ cpSync(join(ROOT, 'src/assets'), join(OUT, 'assets'), { recursive: true, filter:
 
 for (const lang of site.langs) {
   mkdirSync(join(OUT, dirOf(lang)), { recursive: true });
-  for (const [slug, fn] of Object.entries(pages)) writeFileSync(join(OUT, dirOf(lang), fileOf(slug)), layout({ lang, slug, ...fn(lang) }));
+  for (const [slug, fn] of Object.entries(pages)) if (langsFor(slug).includes(lang)) writeFileSync(join(OUT, dirOf(lang), fileOf(slug)), layout({ lang, slug, ...fn(lang) }));
 }
 writeFileSync(join(OUT, '404.html'), layout({
   lang: 'en', slug: 'index', title: '404', absolute: true,
@@ -281,7 +283,7 @@ writeFileSync(join(OUT, '404.html'), layout({
 }).replace(/<link rel="canonical"[^>]*>\n/, '').replace('<head>', '<head>\n<meta name="robots" content="noindex">'));
 
 const slugs = Object.keys(pages);
-writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${slugs.flatMap((s) => site.langs.map((l) => `  <url><loc>${urlOf(l, s)}</loc>${site.langs.map((a) => `<xhtml:link rel="alternate" hreflang="${site.htmlLang[a]}" href="${urlOf(a, s)}"/>`).join('')}</url>`)).join('\n')}\n</urlset>\n`);
+writeFileSync(join(OUT, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${slugs.flatMap((s) => langsFor(s).map((l) => `  <url><loc>${urlOf(l, s)}</loc>${langsFor(s).map((a) => `<xhtml:link rel="alternate" hreflang="${site.htmlLang[a]}" href="${urlOf(a, s)}"/>`).join('')}</url>`)).join('\n')}\n</urlset>\n`);
 writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${site.url}/sitemap.xml\n`);
 writeFileSync(join(OUT, 'CNAME'), `${site.domain}\n`);
 writeFileSync(join(OUT, '.nojekyll'), '');
