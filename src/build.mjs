@@ -216,7 +216,7 @@ function layout({ lang, slug, title, body, desc: pageDesc, isHome = false, absol
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://freight.cargo.site; style-src 'self'; font-src 'self'; script-src 'self' ${UMAMI.origin}; connect-src 'self' ${UMAMI.connect}; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data: https://freight.cargo.site; style-src 'self'; font-src 'self'; script-src 'self' ${UMAMI.origin} https://static.cloudflareinsights.com; connect-src 'self' ${UMAMI.connect} https://cloudflareinsights.com; object-src 'none'; base-uri 'self'; form-action 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <title>${esc(pageTitle)}</title>
 <meta name="description" content="${esc(desc)}">

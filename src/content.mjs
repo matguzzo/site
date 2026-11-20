@@ -435,35 +435,39 @@ export const privacy = {
 <h2>1. Verantwortlicher</h2>
 <p>${legal.name}<br>E-Mail: <a href="mailto:hello@matguzzo.com">hello@matguzzo.com</a><br>Die vollständige Postanschrift steht im <a href="impressum.html">Impressum</a>.</p>
 <h2>2. Kurz gesagt</h2>
-<p>Diese Website setzt keine Cookies, hat keine Formulare und keine Werbung. Schriften und Skripte liegen auf dem eigenen Server. Personenbezogene Daten werden nur dort verarbeitet, wo es technisch nötig ist (Hosting, Bilder) oder in anonymisierter Form für eine einfache Besucherstatistik (Umami).</p>
+<p>Diese Website setzt keine Cookies, hat keine Formulare und keine Werbung. Schriften und Skripte liegen auf dem eigenen Server. Personenbezogene Daten werden nur dort verarbeitet, wo es technisch nötig ist (Hosting, Bilder) oder in anonymisierter Form für eine einfache Besucherstatistik (Umami und Cloudflare).</p>
 <h2>3. Hosting: GitHub Pages</h2>
 <p>Die Website wird über GitHub Pages bereitgestellt (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). Beim Aufruf der Seiten verarbeitet GitHub technisch notwendige Verbindungsdaten, insbesondere Ihre IP-Adresse, und speichert sie nach eigenen Angaben aus Sicherheitsgründen. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren, zuverlässigen Auslieferung der Website). Dabei können Daten in die USA übermittelt werden; GitHub stützt solche Übermittlungen auf das EU-US Data Privacy Framework bzw. auf Standardvertragsklauseln. Weitere Informationen: <a href="https://docs.github.com/de/site-policy/privacy-policies/github-privacy-statement">Datenschutzerklärung von GitHub</a>.</p>
-<h2>4. Besucherstatistik: Umami</h2>
+<h2>4. Auslieferung und Statistik: Cloudflare</h2>
+<p>Die Website wird über das Netzwerk von Cloudflare ausgeliefert (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA). Cloudflare verarbeitet dabei technisch notwendige Verbindungsdaten, insbesondere Ihre IP-Adresse, um die Seiten schnell und sicher auszuliefern und Angriffe abzuwehren. Zusätzlich nutze ich Cloudflare Web Analytics für eine einfache Besucherstatistik. Nach Angaben von Cloudflare setzt dieser Dienst keine Cookies und erstellt keine Profile über Websites hinweg. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer sicheren Auslieferung und einer datensparsamen Statistik). Dabei können Daten in die USA übermittelt werden; Cloudflare stützt solche Übermittlungen auf das EU-US Data Privacy Framework bzw. auf Standardvertragsklauseln. Weitere Informationen: <a href="https://www.cloudflare.com/de-de/privacypolicy/">Datenschutzerklärung von Cloudflare</a>.</p>
+<h2>5. Besucherstatistik: Umami</h2>
 <p>Für eine anonyme Reichweitenmessung nutze ich Umami Cloud (umami.is). Umami setzt keine Cookies, speichert keine IP-Adressen und verfolgt Sie nicht über andere Websites hinweg. Erfasst werden die aufgerufene Seite, die verweisende Website, Browser, Betriebssystem, Gerätetyp, Bildschirmgröße, Sprache sowie das ungefähre Land bzw. die Region, die aus der IP-Adresse abgeleitet werden, ohne diese zu speichern. Die Daten lassen keinen Rückschluss auf Ihre Person zu. Wenn Ihr Browser „Do Not Track“ sendet, wird gar nichts erfasst. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an einer datensparsamen Statistik darüber, welche Inhalte gelesen werden). Weitere Informationen: <a href="https://umami.is/privacy">umami.is/privacy</a>.</p>
-<h2>5. Bilder von Cargo</h2>
+<h2>6. Bilder von Cargo</h2>
 <p>Einige Bilder auf den Seiten zu künstlerischen Projekten werden vom Server von Cargo (freight.cargo.site) geladen, wo mein Kunstportfolio liegt. Dabei wird Ihre IP-Adresse an Cargo übermittelt, damit die Bilder ausgeliefert werden können. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an der Darstellung meiner Arbeiten).</p>
-<h2>6. Kontakt per E-Mail</h2>
+<h2>7. Kontakt per E-Mail</h2>
 <p>Wenn Sie mir schreiben, verarbeite ich Ihre Nachricht und Ihre Kontaktdaten, um zu antworten (Art. 6 Abs. 1 lit. b bzw. f DSGVO), und lösche sie, wenn sie dafür nicht mehr gebraucht werden.</p>
-<h2>7. Externe Links</h2>
+<h2>8. Externe Links</h2>
 <p>Links zu anderen Websites (etwa X / Twitter, Substack, YouTube oder Medium) werden erst beim Anklicken aufgerufen; ab dann gilt die Datenschutzerklärung des jeweiligen Anbieters.</p>
-<h2>8. Ihre Rechte</h2>
+<h2>9. Ihre Rechte</h2>
 <p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (Art. 21). Eine E-Mail genügt. Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO).</p>`,
     en: (a) => `<p class="m">Last updated: ${legal.updated.en}</p>
 <h2>1. Controller</h2>
 <p>${legal.name}<br>Email: <a href="mailto:hello@matguzzo.com">hello@matguzzo.com</a><br>Full postal address on request by email.</p>
 <h2>2. In short</h2>
-<p>This website sets no cookies and has no forms and no ads. Fonts and scripts are served from this site itself. Personal data is processed only where that is technically necessary (hosting, images) or in anonymised form for simple visitor statistics (Umami).</p>
+<p>This website sets no cookies and has no forms and no ads. Fonts and scripts are served from this site itself. Personal data is processed only where that is technically necessary (hosting, images) or in anonymised form for simple visitor statistics (Umami and Cloudflare).</p>
 <h2>3. Hosting: GitHub Pages</h2>
 <p>This website is served by GitHub Pages (GitHub, Inc., 88 Colin P. Kelly Jr. Street, San Francisco, CA 94107, USA). When you open a page, GitHub processes technically necessary connection data, in particular your IP address, and says it stores it for security purposes. The legal basis is Art. 6(1)(f) GDPR (legitimate interest in delivering the website securely and reliably). Data may be transferred to the USA; GitHub bases such transfers on the EU–US Data Privacy Framework or on standard contractual clauses. More: <a href="https://docs.github.com/en/site-policy/privacy-policies/github-privacy-statement">GitHub's privacy statement</a>.</p>
-<h2>4. Visitor statistics: Umami</h2>
+<h2>4. Delivery and statistics: Cloudflare</h2>
+<p>This website is delivered through Cloudflare's network (Cloudflare, Inc., 101 Townsend St., San Francisco, CA 94107, USA). Cloudflare processes technically necessary connection data, in particular your IP address, to deliver the pages quickly and securely and to block attacks. I also use Cloudflare Web Analytics for simple visitor statistics. According to Cloudflare, this service sets no cookies and does not build profiles across websites. The legal basis is Art. 6(1)(f) GDPR (legitimate interest in secure delivery and minimal statistics). Data may be transferred to the USA; Cloudflare bases such transfers on the EU–US Data Privacy Framework or on standard contractual clauses. More: <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare's privacy policy</a>.</p>
+<h2>5. Visitor statistics: Umami</h2>
 <p>For anonymous audience measurement I use Umami Cloud (umami.is). Umami sets no cookies, stores no IP addresses and does not follow you across other websites. It records the page visited, the referring website, browser, operating system, device type, screen size, language and approximate country or region, which is derived from the IP address without storing it. None of this identifies you. If your browser sends "Do Not Track", nothing is recorded. The legal basis is Art. 6(1)(f) GDPR (legitimate interest in minimal statistics about which pages are read). More: <a href="https://umami.is/privacy">umami.is/privacy</a>.</p>
-<h2>5. Images from Cargo</h2>
+<h2>6. Images from Cargo</h2>
 <p>Some images on the visual arts project pages are loaded from the servers of Cargo (freight.cargo.site), where my art portfolio is hosted. Your IP address is sent to Cargo so the images can be delivered. The legal basis is Art. 6(1)(f) GDPR (legitimate interest in showing my work).</p>
-<h2>6. Contact by email</h2>
+<h2>7. Contact by email</h2>
 <p>If you write to me, I process your message and contact details in order to reply (Art. 6(1)(b) or (f) GDPR) and delete them once they are no longer needed for that.</p>
-<h2>7. External links</h2>
+<h2>8. External links</h2>
 <p>Links to other websites (such as X / Twitter, Substack, YouTube or Medium) only connect to them when you click; from then on, that provider's privacy policy applies.</p>
-<h2>8. Your rights</h2>
+<h2>9. Your rights</h2>
 <p>You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and to object to processing based on Art. 6(1)(f) GDPR (Art. 21). An email is enough. You can also lodge a complaint with a data protection supervisory authority (Art. 77 GDPR).</p>`,
   },
 };
