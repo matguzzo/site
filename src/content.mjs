@@ -393,7 +393,7 @@ export const whereabouts = {
 // before publishing. The build warns while it is empty.
 export const legal = {
   name: 'Mateus Guzzo',
-  address: '', // e.g. 'Musterstraße 1<br>10115 Berlin<br>Deutschland'
+  address: 'Rodenbergstraße 14<br>10439 Berlin<br>Deutschland', // confirmed by Guzzo 20 Nov 2026
   vatId: '',   // USt-IdNr., only once cult.tools is registered and has one
   updated: { en: 'November 2026', de: 'November 2026' },
   footer: {
