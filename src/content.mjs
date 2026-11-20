@@ -433,7 +433,7 @@ export const privacy = {
   body: {
     de: (a) => `<p class="m">Stand: ${legal.updated.de}</p>
 <h2>1. Verantwortlicher</h2>
-<p>${legal.name}<br>${a}<br>E-Mail: <a href="mailto:hello@matguzzo.com">hello@matguzzo.com</a></p>
+<p>${legal.name}<br>E-Mail: <a href="mailto:hello@matguzzo.com">hello@matguzzo.com</a><br>Die vollständige Postanschrift steht im <a href="impressum.html">Impressum</a>.</p>
 <h2>2. Kurz gesagt</h2>
 <p>Diese Website setzt keine Cookies, hat keine Formulare und keine Werbung. Schriften und Skripte liegen auf dem eigenen Server. Personenbezogene Daten werden nur dort verarbeitet, wo es technisch nötig ist (Hosting, Bilder) oder in anonymisierter Form für eine einfache Besucherstatistik (Umami).</p>
 <h2>3. Hosting: GitHub Pages</h2>
@@ -450,7 +450,7 @@ export const privacy = {
 <p>Sie haben das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen auf Grundlage von Art. 6 Abs. 1 lit. f DSGVO (Art. 21). Eine E-Mail genügt. Außerdem können Sie sich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO).</p>`,
     en: (a) => `<p class="m">Last updated: ${legal.updated.en}</p>
 <h2>1. Controller</h2>
-<p>${legal.name}<br>${a}<br>Email: <a href="mailto:hello@matguzzo.com">hello@matguzzo.com</a></p>
+<p>${legal.name}<br>Email: <a href="mailto:hello@matguzzo.com">hello@matguzzo.com</a><br>Full postal address on request by email.</p>
 <h2>2. In short</h2>
 <p>This website sets no cookies and has no forms and no ads. Fonts and scripts are served from this site itself. Personal data is processed only where that is technically necessary (hosting, images) or in anonymised form for simple visitor statistics (Umami).</p>
 <h2>3. Hosting: GitHub Pages</h2>

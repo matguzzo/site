@@ -103,7 +103,7 @@ const listPage = (p, lang, where) => ({
 
 // ---------- legal pages (DE + EN; PT/ES show the English text) ----------
 function legalPage(page, lang) {
-  if (!legal.address) warnings.add('legal: postal address for Impressum / privacy policy is empty (content.mjs → legal.address)');
+  if (!legal.address) warnings.add('legal: postal address for the Impressum is empty (content.mjs → legal.address)');
   const addr = legal.address || '<mark>[Postal address — required before publishing]</mark>';
   const textLang = lang === 'de' ? 'de' : 'en';
   const body = page.body[textLang](addr);
