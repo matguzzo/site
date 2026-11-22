@@ -11,7 +11,7 @@ const PREVIEW = process.argv.includes('--preview');
 const OUT = process.env.OUT ? join(ROOT, process.env.OUT) : join(ROOT, PREVIEW ? 'preview' : 'docs'); // OUT=docs-new if your sandbox can't overwrite files
 const YEAR = new Date().getFullYear();
 // Umami Cloud analytics: cookieless, respects Do Not Track, only counts on the live domain (site.domain).
-const UMAMI = { id: '6bd29936-4f9f-4973-9793-e89f8da6a847', origin: 'https://cloud.umami.is', connect: 'https://cloud.umami.is https://api-gateway.umami.dev' };
+const UMAMI = { id: '6bd29936-4f9f-4973-9793-e89f8da6a847', origin: 'https://cloud.umami.is', connect: 'https://cloud.umami.is https://gateway.umami.is https://api-gateway.umami.dev' };
 
 const tr = (v, lang) => (v == null ? '' : typeof v === 'string' ? v : Array.isArray(v) ? v : v[lang] ?? v.en ?? '');
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
