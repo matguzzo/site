@@ -72,21 +72,38 @@ function gallery(images, lang) {
   return `<section class="hs" aria-label="Images">${count}<div class="hs-sticky"><div class="hs-track">${imgs}</div></div></section>`;
 }
 
+// Blog-style rows (4 Dec 2026): year as a small kicker, then title, details and text.
+// A row with a link is clickable as a whole.
 function entry(it, lang, where) {
   check(it, where);
   const id = it.id ? ` id="${it.id}"` : '';
   const title = tr(it.t, lang);
   const t = it.href ? `<a href="${it.href}">${title}</a>` : title;
-  return `<li class="entry"${id}>
-  <div class="y">${tr(it.y, lang)}</div>
-  <div class="c">
-    <p class="t">${t}</p>${it.m ? `\n    <p class="m">${tr(it.m, lang)}</p>` : ''}${it.d ? `\n    <p class="d">${tr(it.d, lang)}</p>` : ''}
-  </div>${it.images ? `\n  ${gallery(it.images, lang)}` : ''}
+  return `<li class="entry${it.href ? ' is-link' : ''}"${id}>
+  ${it.y ? `<p class="k">${tr(it.y, lang)}</p>\n  ` : ''}<p class="t">${t}</p>${it.m ? `\n  <p class="m">${tr(it.m, lang)}</p>` : ''}${it.d ? `\n  <p class="d">${tr(it.d, lang)}</p>` : ''}${it.images ? `\n  ${gallery(it.images, lang)}` : ''}
+</li>`;
+}
+// Visual arts: one card per project, with the project's first picture as its cover.
+function card(it, lang, where) {
+  check(it, where);
+  const proj = visualProjects.find((p) => it.href === `${p.slug}.html`);
+  const im = proj?.images?.[0];
+  const cover = im
+    ? `<img src="${/^https?:/.test(im.src) ? '' : up(lang)}${im.src}" width="${im.w}" height="${im.h}" alt="" loading="lazy">`
+    : `<span class="cover-title">${tr(it.t, lang)}</span>`;
+  return `<li class="pcard">
+  <div class="cover${im ? '' : ' is-type'}" aria-hidden="true">${cover}</div>
+  <div class="pcard-body">${it.y ? `<p class="k">${tr(it.y, lang)}</p>` : ''}<p class="t"><a href="${it.href}">${tr(it.t, lang)}</a></p>${it.m ? `<p class="m">${tr(it.m, lang)}</p>` : ''}${it.d ? `<p class="d">${tr(it.d, lang)}</p>` : ''}</div>
 </li>`;
 }
 const sections = (secs, lang, where) =>
   secs
-    .map((s) => `${s.h ? `<h2${s.id ? ` id="${s.id}"` : ''}>${esc(tr(s.h, lang))}</h2>\n` : ''}<ul class="entries">\n${s.items.filter(Boolean).map((i) => entry(i, lang, where)).join('\n')}\n</ul>`)
+    .map((s) => {
+      const items = s.items.filter(Boolean);
+      const kind = where === 'visual-arts' ? 'cards' : items.every((i) => !i.y && !i.href) ? 'tiles' : items.some((i) => i.d) ? '' : 'compact';
+      const list = kind === 'cards' ? items.map((i) => card(i, lang, where)).join('\n') : items.map((i) => entry(i, lang, where)).join('\n');
+      return `<section class="sec${kind ? ` sec-${kind}` : ''}">${s.h ? `<h2${s.id ? ` id="${s.id}"` : ''}>${esc(tr(s.h, lang))}</h2>\n` : ''}<ul class="entries${kind ? ` ${kind}` : ''}">\n${list}\n</ul></section>`;
+    })
     .join('\n');
 // Search description for a list page: its intro if it has one, otherwise its first few entry titles.
 const clip = (t, n = 158) => (t.length <= n ? t : `${t.slice(0, n - 1).replace(/\s+\S*$/, '')}…`);
@@ -98,7 +115,8 @@ const describe = (p, lang) => {
 const listPage = (p, lang, where) => ({
   title: tr(p.title, lang),
   desc: describe(p, lang),
-  body: `<h1>${esc(tr(p.title, lang))}</h1>\n${p.intro ? `<p class="intro">${tr(p.intro, lang)}</p>\n` : ''}${gallery(p.images, lang)}${sections(p.sections, lang, where)}`,
+  wide: where === 'visual-arts',
+  body: `<header class="page-head"><h1>${esc(tr(p.title, lang))}</h1>${p.intro ? `\n<p class="intro">${tr(p.intro, lang)}</p>` : ''}</header>\n${gallery(p.images, lang)}${sections(p.sections, lang, where)}`,
 });
 
 // ---------- legal pages (DE + EN; PT/ES show the English text) ----------
@@ -140,7 +158,7 @@ ${tr(home.body, lang).map((p) => `<p class="intro">${p}</p>`).join('\n')}
   privacy: (lang) => legalPage(privacy, lang),
   writing: (lang) => ({
     title: tr(writing.title, lang),
-    body: `<h1>${esc(tr(writing.title, lang))}</h1>
+    body: `<header class="page-head"><h1>${esc(tr(writing.title, lang))}</h1></header>
 ${POSTS.length
     ? `<ul class="entries posts">\n${POSTS.map((p) => `<li class="entry"><div class="y">${esc(fmtDate(p.date, lang))}</div><div class="c"><p class="t"><a href="${esc(p.url)}">${esc(p.title)}</a></p>${p.summary ? `<p class="d">${esc(p.summary)}</p>` : ''}</div></li>`).join('\n')}\n</ul>`
     : `<p class="intro">${esc(tr(writing.soon, lang))}</p>`}
@@ -165,9 +183,12 @@ for (const p of visualProjects) {
       desc: clip(`${strip(tr(p.t, lang))} (${tr(p.y, lang)}) — ${site.name}. ${strip(tr(p.lede, lang))}`),
       navSlug: 'visual-arts',
       body: `<p class="back"><a href="visual-arts.html">← ${esc(tr(ui.back, lang))}</a></p>
+<header class="post-head">
+<p class="k">${tr(p.y, lang)}</p>
 <h1>${tr(p.t, lang)}</h1>
-<p class="m project-m">${tr(p.y, lang)} · ${tr(p.m, lang)}</p>
+<p class="m project-m">${tr(p.m, lang)}</p>
 <p class="intro">${tr(p.lede, lang)}</p>
+</header>
 ${gallery(p.images, lang)}${p.d ? `<p>${tr(p.d, lang)}</p>\n` : ''}${p.quote ? `<blockquote>${tr(p.quote, lang)}</blockquote>\n` : ''}${links ? `<ul class="links">${links}</ul>` : ''}`,
     };
   };
@@ -197,7 +218,7 @@ const personData = (lang) => ({
 });
 
 // ---------- layout ----------
-function layout({ lang, slug, title, body, desc: pageDesc, isHome = false, absolute = false, navSlug }) {
+function layout({ lang, slug, title, body, desc: pageDesc, isHome = false, wide = false, absolute = false, navSlug }) {
   const base = absolute ? '/' : up(lang);
   const pageTitle = isHome ? site.name : `${strip(title)} — ${site.name}`;
   const desc = pageDesc || tr(ui.description, lang);
@@ -237,15 +258,14 @@ ${isHome ? `<script type="application/ld+json">${JSON.stringify(personData(lang)
 ${isHome ? `<script src="${base}assets/disco.js" defer></script>` : ''}
 <script defer src="${UMAMI.origin}/script.js" data-website-id="${UMAMI.id}" data-domains="${site.domain}" data-do-not-track="true"></script>
 </head>
-<body${isHome ? ' class="is-home"' : ''}>
+<body class="${isHome ? 'is-home' : `is-page${wide ? ' is-wide' : ''}`}">
 <a class="skip" href="#content">${esc(tr(ui.skip, lang))}</a>
 <div class="site">
-<${isHome ? 'header' : 'aside'} class="side">
+<header class="side">
   <a class="name" href="${href('index')}"${isHome ? ' aria-current="page"' : ''}>Mateus Guzzo</a>
   <nav aria-label="${esc(tr(ui.mainNav, lang))}"><ul class="nav">${navHtml}</ul></nav>
   <div class="langs" role="navigation" aria-label="${esc(tr(ui.language, lang))}">${langsHtml}</div>
-  <p class="side-mail"><a href="mailto:${site.email}">${site.email}</a><br><a href="https://x.com/matguzzo">X / Twitter</a></p>
-</${isHome ? 'header' : 'aside'}>
+</header>
 <div class="mbar" hidden>
   <a class="mbar-name" href="${href('index')}">Mateus Guzzo</a>
   <button class="mbar-toggle" type="button" aria-expanded="false" aria-controls="mbar-panel" data-menu="${esc(tr(ui.menu, lang))}" data-close="${esc(tr(ui.close, lang))}">${esc(tr(ui.menu, lang))}</button>

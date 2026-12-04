@@ -1,4 +1,4 @@
-/* guzzo.party v2 — Indexhibit layout, Archivo on black (type option F).
+/* matguzzo.com — centred layout with the menu along the top (4 Dec 2026), Archivo + Rubik on black.
    One family at different widths: wide + heavy for headlines, light for text,
    condensed for labels. */
 
@@ -44,10 +44,6 @@ i { font-style: italic; }
 .side-mail { margin: auto 0 0; font-size: .8rem; color: var(--muted); }
 .side-mail a { text-decoration: none; }
 
-@media (min-width: 861px) {
-  .side { position: fixed; inset: 0 auto 0 0; width: var(--side); border-right: 1px solid var(--rule); overflow-y: auto; }
-  main { margin-left: var(--side); }
-}
 @media (max-width: 860px) {
   .side { padding: 1.4rem var(--pad) 1rem; gap: .9rem; border-bottom: 1px solid var(--rule); }
   .nav { display: flex; flex-wrap: wrap; gap: 0 1.1rem; }
@@ -196,14 +192,7 @@ blockquote { margin: 1.5rem 0; padding-left: 1rem; border-left: 1px solid var(--
 @media print { .disco canvas, .disco figcaption, .mbar { display: none !important; } .disco.disco-ready .disco-fallback { display: block; } }
 
 /* ---- home: the menu runs along the top, everything else gets bigger ---- */
-.is-home .side { position: static; width: auto; overflow: visible; border-right: 0; border-bottom: 1px solid var(--rule);
-  flex-direction: row; flex-wrap: wrap; align-items: baseline; gap: .5rem 2.75rem; padding: 1.5rem var(--pad); }
-.is-home .side .name { font-size: 1.35rem; }
-.is-home .side nav { flex: 1 1 auto; }
-.is-home .side .nav { display: flex; flex-wrap: wrap; gap: 0 1.75rem; }
-.is-home .side .nav a { font-size: 1rem; line-height: 1.6; }
-.is-home .side-mail { display: none; }
-.is-home main { margin-left: 0; max-width: none; padding-top: clamp(2.5rem, 6vw, 5.5rem); }
+.is-home main { padding-top: clamp(2.5rem, 6vw, 5.5rem); }
 .is-home main > .home { max-width: 100rem; }
 .is-home h1.lead { font-size: clamp(2.3rem, 5.6vw, 6.6rem); line-height: .95; letter-spacing: -.035em; max-width: none; margin-bottom: 0; }
 .home-row { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 2rem clamp(2rem, 5vw, 5rem); align-items: center; margin-top: clamp(2rem, 4vw, 3.5rem); }
@@ -211,9 +200,6 @@ blockquote { margin: 1.5rem 0; padding-left: 1rem; border-left: 1px solid var(--
 .is-home .disco { margin: 0; width: 100%; max-width: 46rem; justify-self: end; }
 .is-home footer { max-width: none; }
 @media (max-width: 860px) {
-  .is-home .side { flex-direction: column; align-items: flex-start; gap: .9rem; padding: 1.4rem var(--pad) 1rem; }
-  .is-home .side .name { font-size: 1.25rem; }
-  .is-home .side .nav { gap: 0 1.1rem; }
   .is-home h1.lead { font-size: clamp(2.2rem, 10.5vw, 3.6rem); }
   .home-row { grid-template-columns: 1fr; }
   .is-home .disco { justify-self: center; max-width: 24rem; margin-top: -.5rem; }
@@ -258,10 +244,6 @@ h1 { line-height: 1.08; }
   .home-text .intro { font-size: clamp(1.15rem, 1.6vw, 1.7rem); }
 }
 
-/* Homepage, desktop: the top menu bar stays in view while scrolling, like the sidebar on other pages. */
-@media (min-width: 861px) {
-  .is-home .side { position: sticky; top: 0; z-index: 20; background: var(--bg); }
-}
 
 /* Homepage on phones (14 Nov 2026): starts with the slim Menu bar, and everything is
    tightened so the disco ball shows on the first screen. */
@@ -278,3 +260,94 @@ h1 { line-height: 1.08; }
 /* Homepage: footer centred like the rest of the page. */
 .is-home footer { text-align: center; }
 .is-home footer ul { justify-content: center; }
+
+/* ================================================================
+   Centred layout (4 Dec 2026). One system on every page:
+   - top bar: name left, menu centred, languages right; on narrower
+     windows the languages tuck under the name.
+   - one centred column; lists read like a blog; visual arts as cards.
+   ================================================================ */
+.side { position: relative; display: grid; grid-template-columns: minmax(max-content, 1fr) auto minmax(max-content, 1fr); align-items: center; gap: .35rem 2.5rem; padding: 1.3rem var(--pad); border-bottom: 1px solid var(--rule); background: var(--bg); }
+.side .name { grid-column: 1; grid-row: 1; justify-self: start; font-size: 1.3rem; }
+.side nav { grid-column: 2; grid-row: 1; }
+.side .nav { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 1.6rem; }
+.side .nav a { font-size: 1rem; line-height: 1.6; }
+.side .langs { grid-column: 3; grid-row: 1; justify-self: end; }
+@media (min-width: 861px) { .side { position: sticky; top: 0; z-index: 20; } }
+@media (min-width: 861px) and (max-width: 1200px) {
+  .side { grid-template-columns: max-content 1fr max-content; row-gap: .3rem; padding-block: 1rem; }
+  .side nav { grid-row: 1 / span 2; align-self: center; }
+  .side .langs { grid-column: 1; grid-row: 2; justify-self: start; }
+  .side::after { content: ""; grid-column: 3; grid-row: 1 / span 2; width: var(--namew, 8.5rem); }
+}
+@media (max-width: 860px) {
+  .side { display: flex; flex-direction: column; align-items: flex-start; gap: .9rem; padding: 1.4rem var(--pad) 1rem; }
+  .side .name { font-size: 1.25rem; }
+  .side .nav { justify-content: flex-start; gap: 0 1.1rem; }
+}
+
+/* ---- the column ---- */
+main { margin: 0 auto; max-width: none; padding-top: clamp(2.5rem, 6vw, 4.5rem); }
+main > *:not(.hs) { max-width: 44rem; margin-left: auto; margin-right: auto; }
+.is-wide main > *:not(.hs):not(footer):not(.page-head) { max-width: 66rem; }
+.is-home main > .home { max-width: 100rem; }
+.page-head { text-align: center; margin-bottom: 2.5rem; }
+.page-head h1 { font-size: clamp(2.4rem, 5vw, 4rem); letter-spacing: -.03em; line-height: 1.02; margin-bottom: .9rem; }
+.page-head .intro { margin: 0 auto; max-width: 36rem; color: var(--muted); }
+footer { text-align: center; }
+footer ul { justify-content: center; }
+.big, .clock { text-align: center; }
+
+/* ---- blog-style rows ---- */
+.sec + .sec { margin-top: 3rem; }
+.sec h2 { margin: 0 0 .5rem; padding-bottom: .6rem; border-bottom: 1px solid var(--rule); }
+.entries .entry { display: block; position: relative; padding: 1.25rem 1.1rem; margin: 0 -1.1rem; border-top: 0; border-radius: 12px; transition: background .2s; scroll-margin-top: 6rem; }
+.entries .entry + .entry::before { content: ""; position: absolute; top: 0; left: 1.1rem; right: 1.1rem; border-top: 1px solid var(--rule); transition: opacity .2s; }
+.entry .k { margin: 0 0 .35rem; font-weight: 600; font-stretch: 75%; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); font-variant-numeric: tabular-nums; }
+.entry .t, .pcard .t { font-family: var(--display); font-weight: 600; font-stretch: normal; font-size: 1.3rem; line-height: 1.25; letter-spacing: -.012em; }
+.entry .m { margin-top: .3rem; }
+.entry .d { margin-top: .55rem; color: #cfccc5; max-width: none; }
+.entry.is-link:hover, .entry.is-link:focus-within { background: #151513; }
+.entry.is-link:hover::before, .entry.is-link:hover + .entry::before { opacity: 0; }
+.entry.is-link .t a::before { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+.entry.is-link .t a:focus-visible { outline: none; }
+.entry.is-link:focus-within { outline: 2px solid var(--ink); outline-offset: -2px; }
+.entry.is-link .t a:hover { text-decoration: none; }
+.entry.is-link .t a:not([href^="http"])::after { content: " →"; display: inline-block; opacity: 0; transform: translateX(-5px); transition: opacity .2s, transform .3s cubic-bezier(.16, .84, .32, 1); color: var(--muted); }
+.entry.is-link:hover .t a::after { opacity: 1; transform: none; }
+.compact .entry { padding-block: .85rem; }
+.compact .entry .t { font-size: 1.08rem; }
+.tiles { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .8rem; margin-top: 1rem; }
+.tiles .entry { margin: 0; padding: 1.1rem 1.2rem; border: 1px solid rgb(255 255 255 / .07); background: #121211; }
+.tiles .entry + .entry::before { display: none; }
+.tiles .entry .t { font-size: 1.08rem; }
+@media (max-width: 34rem) { .tiles { grid-template-columns: 1fr; } }
+
+/* ---- visual arts: project cards ---- */
+.cards { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1.25rem; margin-top: .5rem; }
+.pcard { position: relative; display: flex; flex-direction: column; border: 1px solid rgb(255 255 255 / .07); background: #121211; border-radius: 14px; overflow: hidden; transition: transform .35s cubic-bezier(.16, .84, .32, 1), border-color .25s, background .25s; }
+.pcard:hover, .pcard:focus-within { transform: translateY(-3px); border-color: rgb(255 255 255 / .16); background: #161614; }
+.pcard .cover { aspect-ratio: 16 / 10; overflow: hidden; background: #1a1917; }
+.pcard .cover img { width: 100%; height: 100%; object-fit: cover; display: block; transition: transform .6s cubic-bezier(.16, .84, .32, 1); }
+.pcard:hover .cover img { transform: scale(1.03); }
+.pcard .cover.is-type { display: grid; place-items: center; padding: 1.5rem; background: radial-gradient(110% 90% at 20% 10%, #2a2925, #121211 65%); }
+.cover-title { font-family: var(--display); font-weight: 700; font-size: clamp(1.4rem, 2.6vw, 2.2rem); line-height: 1.05; letter-spacing: -.02em; text-align: center; color: #d8d5ce; }
+.pcard-body { padding: 1.1rem 1.25rem 1.35rem; }
+.pcard .k { margin: 0 0 .35rem; font-weight: 600; font-stretch: 75%; font-size: .78rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.pcard .t { margin: 0; }
+.pcard .t a { text-decoration: none; }
+.pcard .t a::before { content: ""; position: absolute; inset: 0; }
+.pcard .m { font-stretch: 85%; font-size: .85rem; color: var(--muted); margin: .3rem 0 0; }
+.pcard .d { margin: .6rem 0 0; font-size: .95rem; color: #cfccc5; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+@media (max-width: 700px) { .cards { grid-template-columns: 1fr; } }
+
+/* ---- project pages read like a post ---- */
+.post-head { margin-bottom: 1rem; }
+.post-head .k { margin: 0 0 .7rem; font-weight: 600; font-stretch: 75%; font-size: .8rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.post-head h1 { font-size: clamp(2.2rem, 4.6vw, 3.6rem); line-height: 1.03; letter-spacing: -.03em; margin-bottom: .7rem; }
+.post-head .project-m { margin: 0 0 1.3rem; }
+
+/* ---- galleries run edge to edge, starting in line with the column ---- */
+main > .hs, .entry .hs { width: 100vw; max-width: none; margin-left: calc(50% - 50vw); margin-right: 0; }
+.hs-track { padding-inline: max(var(--pad), calc((100vw - 44rem) / 2)); }
+.hs-count { padding-inline: max(var(--pad), calc((100vw - 44rem) / 2)); }
