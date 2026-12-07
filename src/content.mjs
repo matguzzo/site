@@ -21,6 +21,8 @@ export const site = {
   ...v1.site,
   links: [
     { label: 'X / Twitter', href: 'https://x.com/matguzzo' },
+    { label: 'Mastodon', href: 'https://mastodon.social/@matguzzo' },
+    { label: 'Bluesky', href: 'https://bsky.app/profile/matguzzo.bsky.social' },
     { label: 'Instagram', href: 'https://www.instagram.com/matguzzo/' },
     { label: 'YouTube', href: 'https://www.youtube.com/@matguzzo' },
     ...v1.site.links,
@@ -111,7 +113,7 @@ export const openSource = {
 // = the projects on matguzzo.com. Each has its own page with a sideways gallery.
 // Images are hot-linked from matguzzo.com's Cargo CDN for now; self-host them later.
 const cargo = (hash, name) => `https://freight.cargo.site/w/1500/q/75/i/${hash}/${name}`;
-const twm = find(art1, 'Third World Manager');
+const twm = find(art1, 'Third World CEO');
 export const visualProjects = [
   {
     slug: 'public-audio', y: '2021', t: 'Public Audio',
@@ -122,7 +124,7 @@ export const visualProjects = [
     images: [{ src: cargo('c253f34c645d24ab56265be4f9453a04613ab705534119cba3b0db403043fe35', 'Captura-de-Tela-2022-04-20-as-22.29.31.png'), w: 2912, h: 1614, alt: 'Public Audio interface' }],
   },
   {
-    slug: 'third-world-manager', y: '2026', t: twm.t, m: twm.m,
+    slug: 'third-world-ceo', y: '2026', t: twm.t, m: twm.m,
     lede: T(
       'A documentary film that considers media democracy activism and entrepreneurialism in Brazil through the story of Angelo Tupinambá, a community organizer in Belém do Pará who coordinates a web-based radio station called Idade Mídia – Comunicação para Cidadania.',
       'Um filme documental sobre midiativismo pela democratização da comunicação e empreendedorismo no Brasil, a partir da história de Angelo Tupinambá, organizador comunitário em Belém do Pará que coordena a web rádio Idade Mídia – Comunicação para Cidadania.',
@@ -316,14 +318,14 @@ export const engagements = {
     {
       h: T('Writing', 'Textos', 'Texte', 'Textos'),
       items: [
-        ...v1.talks.sections[1].items.filter((i) => !/Papers on documentary|Inside TikTok|European Capture|Ritual Geographies|Third World Manager/.test(JSON.stringify(i.t))),
+        ...v1.talks.sections[1].items.filter((i) => !/Papers on documentary|Inside TikTok|European Capture|Ritual Geographies|Third World (Manager|CEO)|Empresario del Tercer/.test(JSON.stringify(i.t))),
         { y: '2020', t: 'Surveillance is King, and Entrepreneurialism One of its Representatives', href: 'https://medium.com/@edgelandsinstitute/surveillance-is-king-and-entrepreneurialism-one-of-its-representatives-11ceb61205ca', m: L('Essay · Edgelands Institute', 'Ensaio · Edgelands Institute', 'Essay · Edgelands Institute', 'Ensayo · Edgelands Institute') },
       ],
     },
     {
       h: T('Exhibitions and screenings', 'Exposições e exibições', 'Ausstellungen und Vorführungen', 'Exposiciones y proyecciones'),
       items: [
-        { y: '2026', t: L('<i>Third World Manager</i>, world premiere', '<i>Empresário do Terceiro Mundo</i>, estreia mundial', '<i>Third World Manager</i>, Weltpremiere', '<i>Third World Manager</i>, estreno mundial'), href: 'third-world-manager.html', m: '8º Festival de Cinema da Amazônia – Olhar do Norte · Teatro Amazonas, Manaus' },
+        { y: '2026', t: L('<i>Third World CEO</i>, world premiere', '<i>Empresário do Terceiro Mundo</i>, estreia mundial', '<i>Third World CEO</i>, Weltpremiere', '<i>Empresario del Tercer Mundo</i>, estreno mundial'), href: 'third-world-ceo.html', m: '8º Festival de Cinema da Amazônia – Olhar do Norte · Teatro Amazonas, Manaus' },
         { y: '2021', t: 'Public Audio', href: 'public-audio.html', m: L('16th Internet Governance Forum · Excavations (online)', '16º Fórum de Governança da Internet · Excavations (online)', '16. Internet Governance Forum · Excavations (online)', '16.º Foro de Gobernanza de Internet · Excavations (en línea)') },
         { y: '2017', t: '<i>O Grande Assalto ao Pão de Açúcar</i>', m: L('Reshoot presentation · Museu da Imagem e do Som, Campinas', 'Apresentação da refilmagem · Museu da Imagem e do Som, Campinas', 'Präsentation des Nachdrehs · Museu da Imagem e do Som, Campinas', 'Presentación del nuevo rodaje · Museu da Imagem e do Som, Campinas') },
         { y: '2016', t: '<i>Evento do Facebook</i>', href: 'evento-do-facebook.html', m: 'Teatro Castro Mendes · Campinas' },

@@ -229,7 +229,7 @@ function layout({ lang, slug, title, body, desc: pageDesc, isHome = false, wide 
       ? `<span aria-current="true" title="${site.langLong[l]}">${site.langNames[l]}</span>`
       : `<a href="${absolute ? `/${dirOf(l)}` : relLang(lang, l, langsFor(slug).includes(l) ? slug : 'index')}" hreflang="${site.htmlLang[l]}" lang="${site.htmlLang[l]}" title="${site.langLong[l]}">${site.langNames[l]}</a>`)
     .join('');
-  const links = [...site.links, ...(writing.substack ? [{ label: writing.substackName, href: writing.substack }] : [])].map((l) => `<li><a href="${l.href}">${esc(l.label)}</a></li>`).join('');
+  const links = [...site.links, ...(writing.substack ? [{ label: writing.substackName, href: writing.substack }] : [])].map((l) => `<li><a href="${l.href}" rel="me">${esc(l.label)}</a></li>`).join('');
   const alternates = langsFor(slug).map((l) => `<link rel="alternate" hreflang="${site.htmlLang[l]}" href="${urlOf(l, slug)}">`).join('\n');
 
   return `<!doctype html>
@@ -296,6 +296,11 @@ cpSync(join(ROOT, 'src/assets'), join(OUT, 'assets'), { recursive: true, filter:
 for (const lang of site.langs) {
   mkdirSync(join(OUT, dirOf(lang)), { recursive: true });
   for (const [slug, fn] of Object.entries(pages)) if (langsFor(slug).includes(lang)) writeFileSync(join(OUT, dirOf(lang), fileOf(slug)), layout({ lang, slug, ...fn(lang) }));
+}
+// Old addresses keep working: each forwards to the page's new address.
+const moved = { 'third-world-manager': 'third-world-ceo' }; // film renamed Third World CEO (7 Dec 2026)
+for (const lang of site.langs) for (const [from, to] of Object.entries(moved)) {
+  writeFileSync(join(OUT, dirOf(lang), fileOf(from)), `<!doctype html>\n<html lang="${site.htmlLang[lang]}"><head><meta charset="utf-8"><title>${site.name}</title><meta name="robots" content="noindex"><link rel="canonical" href="${urlOf(lang, to)}"><meta http-equiv="refresh" content="0; url=${fileOf(to)}"></head><body><p><a href="${fileOf(to)}">${urlOf(lang, to)}</a></p></body></html>\n`);
 }
 writeFileSync(join(OUT, '404.html'), layout({
   lang: 'en', slug: 'index', title: '404', absolute: true,
