@@ -133,6 +133,7 @@ export const visualProjects = [
     ),
     d: twm.d,
     links: [
+      { label: T('Film website', 'Site do filme', 'Website zum Film', 'Sitio de la película'), href: 'https://empresariodoterceiromundo.com.br/' },
       { label: ui.watch, href: 'https://www.youtube.com/watch?v=VYCmpsxOgDM' },
       { label: 'Idade Mídia', href: 'https://idademidia.org/' },
     ],
